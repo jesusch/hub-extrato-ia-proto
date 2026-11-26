@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@700&display=swap" rel="stylesheet" />
+<title>Doctor hub — clickable prototype (Extrato IA)</title>
+<style>
+  :root {
+    --ink: #242424;
+    --text: #3f4243;
+    --muted: #6d7274;
+    --dim: #939ea1;
+    --line: #e6ebed;
+    --paper: #ffffff;
+    --nav: #f7f9fa;
+    --card: #ffffff;
+    --teal: #20bdb4;
+    --teal-soft: #d7f9f7;
+    --blue: #14678a;
+    --mark: #5598a4;
+    --select: #4293f3;
+    --select-soft: #deedfb;
+    --danger: #b3261e;
+    --avatar: #7998a5;
+    --home: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M10 20v-6h4v6h5v-8h3L12 3 2 12h3z'/%3E%3C/svg%3E");
+    --servicos: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M4 8h4V4H4zm6 12h4v-4h-4zm-6 0h4v-4H4zm0-6h4v-4H4zm6 0h4v-4h-4zm6-10v4h4V4zm-6 4h4V4h-4zm6 6h4v-4h-4zm0 6h4v-4h-4z'/%3E%3C/svg%3E");
+    --trabalhar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M20 6h-4V4c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2m-6 0h-4V4h4z'/%3E%3C/svg%3E");
+    --extrato: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M21 18v1c0 1.1-.9 2-2 2H5a2 2 0 0 1-2-2V5c0-1.1.9-2 2-2h14a2 2 0 0 1 2 2v1h-9a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2zm-9-2h10V8H12zm4-2.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3'/%3E%3C/svg%3E");
+    --perfil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4m0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4'/%3E%3C/svg%3E");
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #e6ebed;
+    font-family: Inter, "Segoe UI", sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+  }
+  h1 { font-weight: 600; font-size: 22px; margin: 0 0 4px; }
+  .page { padding: 28px; max-width: 520px; margin: 0 auto; }
+  .lede { color: var(--muted); margin: 0 0 16px; font-size: 14px; line-height: 1.4; }
+  .lede a { color: var(--blue); }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 0 0 16px;
+  }
+  .toolbar-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    width: 100%;
+  }
+  .seg {
+    display: inline-flex;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .seg button {
+    border: 0;
+    background: transparent;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 14px;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .seg button[aria-pressed="true"] {
+    background: var(--teal-soft);
+    color: var(--blue);
+  }
+  .hint {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 0 20px;
+    line-height: 1.35;
+  }
+  .stage { display: flex; justify-content: center; }
+  .phone {
+    width: 390px;
+    height: 844px;
+    max-width: 100%;
+    background: var(--paper);
+    border-radius: 28px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 12px 40px rgba(36, 36, 36, 0.08);
+  }
+  .status {
+    height: 48px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 0 22px 6px;
+    font-size: 13px;
+    font-weight: 600;
+    flex: none;
+  }
+  .viewport {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    min-height: 0;
+  }
+  .panel {
+    display: none;
+    height: 100%;
+    overflow: auto;
+    padding: 4px 18px 16px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .panel.on { display: block; }
+  .panel h2 { font-size: 24px; margin: 8px 0 4px; font-weight: 700; color: var(--ink); }
+  .title-row { display: flex; align-items: center; gap: 10px; margin: 4px 0 8px; }
+  .title-row h2 { margin: 0; }
+  .mark {
+    width: 28px; height: 28px; border-radius: 8px; background: white; flex: none;
+    box-shadow: 0 1px 2px rgba(36, 150, 143, 0.24); position: relative;
+  }
+  .mark::after {
+    content: ""; position: absolute; inset: 6px; border-radius: 50%; background: var(--mark);
+  }
+  .sub { color: var(--muted); font-size: 14px; margin: 0 0 16px; line-height: 1.35; }
+  .row { display: flex; gap: 10px; }
+  .card, .item, .mini, .choice, .shift-row, .action {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.08);
+  }
+  .card { padding: 14px; }
+  .card.tap, .action.tap, .item.tap, .btn, .back, .tab, .menu.tap {
+    cursor: pointer;
+  }
+  .card.tap:active, .action.tap:active, .item.tap:active { transform: scale(0.99); }
+  .kicker { font-size: 13px; font-weight: 500; color: var(--muted); margin: 0 0 4px; }
+  .big { font-size: 24px; margin: 0; font-weight: 700; color: var(--ink); }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 12px;
+    padding: 4px 10px;
+    font-size: 12px;
+    background: var(--teal-soft);
+    color: var(--blue);
+    font-weight: 600;
+  }
+  .pill.off { background: var(--nav); color: var(--muted); }
+  .btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background: var(--teal);
+    color: white;
+    border-radius: 10px;
+    padding: 14px 12px;
+    font-weight: 600;
+    font-size: 15px;
+    margin-top: 12px;
+    border: 0;
+    font-family: inherit;
+  }
+  .btn.ghost {
+    background: var(--teal-soft);
+    color: var(--blue);
+  }
+  .section-label { font-size: 13px; font-weight: 600; margin: 18px 0 8px; }
+  .hscroll { display: flex; gap: 8px; overflow: hidden; }
+  .mini { min-width: 132px; padding: 12px; }
+  .mini strong { display: block; font-size: 14px; }
+  .mini span { color: var(--muted); font-size: 12px; }
+  .list { display: flex; flex-direction: column; gap: 8px; }
+  .item {
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .item .t { font-weight: 600; font-size: 15px; color: var(--ink); }
+  .d, .muted-line { color: var(--muted); }
+  .item .d, .muted-line { font-size: 13px; margin-top: 2px; }
+  .per { font-size: 16px; color: var(--muted); font-weight: 500; }
+  .toggle {
+    width: 42px; height: 26px; border-radius: 999px; background: #c3ced2; position: relative; flex: none;
+  }
+  .toggle.on { background: var(--teal); }
+  .toggle i {
+    width: 20px; height: 20px; border-radius: 50%; background: white; position: absolute; top: 3px; left: 3px;
+  }
+  .toggle.on i { left: 19px; }
+  .tabs {
+    height: 84px;
+    background: var(--nav);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 2px 4px;
+    flex: none;
+  }
+  .tab {
+    font-family: Roboto, Inter, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    text-align: center;
+    width: 72px;
+    background: transparent;
+    border: 0;
+    padding: 0;
+  }
+  .tab[hidden],
+  .back[hidden],
+  [hidden] { display: none !important; }
+  .tab.on { color: var(--select); }
+  .bubble {
+    height: 32px;
+    margin: 0 8px 4px;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tab.on .bubble { background: var(--select-soft); }
+  .bubble::before {
+    content: "";
+    width: 22px;
+    height: 22px;
+    background: currentColor;
+    -webkit-mask: var(--glyph) center / contain no-repeat;
+    mask: var(--glyph) center / contain no-repeat;
+  }
+  .tab.home { --glyph: var(--home); }
+  .tab.servicos { --glyph: var(--servicos); }
+  .tab.trabalhar { --glyph: var(--trabalhar); }
+  .tab.extrato { --glyph: var(--extrato); }
+  .tab.perfil { --glyph: var(--perfil); }
+  .back {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--blue);
+    margin-top: 6px;
+    background: none;
+    border: 0;
+    padding: 0;
+    font-family: inherit;
+  }
+  ul.clean { margin: 8px 0 0; padding-left: 18px; color: var(--ink); }
+  ul.clean li { margin: 6px 0; font-size: 14px; }
+  .price { font-size: 32px; margin: 8px 0 0; letter-spacing: -0.6px; color: var(--ink); }
+  .choice { padding: 14px; margin-bottom: 10px; }
+  .choice.sel { box-shadow: 0 0 0 2px var(--teal), 0 4px 4px rgba(0, 0, 0, 0.08); }
+  .tx { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .tx b { font-weight: 600; color: var(--ink); }
+  .neg { color: var(--danger); }
+  .menu {
+    display: flex; justify-content: space-between; padding: 14px 0;
+    border-bottom: 1px solid var(--line); font-size: 15px;
+  }
+  .avatar {
+    width: 72px; height: 72px; border-radius: 50%; background: var(--avatar); color: white;
+    display: flex; align-items: center; justify-content: center; font-weight: 700; margin: 8px auto;
+  }
+  .hero-shift {
+    background: white; color: var(--ink); border-radius: 16px; padding: 16px; margin-top: 8px;
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.08);
+  }
+  .hero-shift .time { color: var(--blue); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .action { padding: 16px; min-height: 120px; }
+  .action strong { display: block; font-size: 16px; margin-bottom: 6px; color: var(--ink); }
+  .shift-row { padding: 12px; margin-bottom: 8px; }
+  .time { font-weight: 700; font-size: 18px; color: var(--ink); }
+  .ia-box {
+    margin-top: 18px;
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--nav);
+    border: 1px solid var(--line);
+  }
+  .ia-box .kicker { margin-bottom: 8px; }
+  .linkish { color: var(--blue); font-size: 13px; font-weight: 600; margin-top: 6px; }
+  body.isolate {
+    background: var(--paper);
+  }
+  body.isolate .page { padding: 0; max-width: none; }
+  body.isolate h1,
+  body.isolate .lede,
+  body.isolate .toolbar,
+  body.isolate .hint { display: none; }
+  body.isolate .phone {
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Doctor hub — protótipo clicável</h1>
+  <p class="lede">
+    Casca futura (sample data). Compare as duas IAs de Extrato.
+    Galeria estática: <a href="hub.html">hub.html</a>.
+  </p>
+
+  <div class="toolbar" role="group" aria-label="Colocação do Extrato">
+    <div class="toolbar-label">Onde fica o Extrato?</div>
+    <div class="seg">
+      <button type="button" id="ia-tab" aria-pressed="true">Extrato no menu</button>
+      <button type="button" id="ia-home" aria-pressed="false">Extrato na Home</button>
+    </div>
+  </div>
+  <p class="hint" id="ia-hint">
+    Variante A: Extrato é uma aba. Home · Serviços · Trabalhar · Extrato · Perfil.
+  </p>
+
+  <div class="stage">
+    <div class="phone" id="phone">
+      <div class="status"><span>9:41</span><span>5G</span></div>
+      <div class="viewport">
+
+        <section class="panel on" data-panel="home" aria-label="Home">
+          <div class="title-row"><span class="mark"></span><h2>Seu dia</h2></div>
+          <div class="hero-shift">
+            <p class="kicker">Próximo plantão</p>
+            <div class="time">Hoje · 19:00</div>
+            <div class="muted-line">Hospital São Luiz · UTI</div>
+            <button type="button" class="btn" data-go="plantao">Abrir agenda</button>
+          </div>
+          <div class="row" style="margin-top:12px">
+            <div class="card tap" style="flex:1" id="saldo-card" data-go-extrato>
+              <p class="kicker">Saldo</p>
+              <p class="big">R$ 12.480</p>
+              <p class="linkish" id="ver-extrato" hidden>Ver extrato</p>
+            </div>
+            <div class="card" style="flex:1">
+              <p class="kicker">Faturas</p>
+              <p class="big">2</p>
+              <span class="pill">a receber</span>
+            </div>
+          </div>
+          <div class="section-label">Produtos ativos</div>
+          <div class="hscroll">
+            <div class="mini"><strong>Finanças</strong><span>AdmDoctor</span></div>
+            <div class="mini"><strong>Plantões</strong><span>3 hospitais</span></div>
+            <div class="mini"><strong>Contabilidade</strong><span>desligada</span></div>
+          </div>
+        </section>
+
+        <section class="panel" data-panel="servicos" aria-label="Serviços">
+          <div class="title-row"><span class="mark"></span><h2>Serviços</h2></div>
+          <p class="sub">Ligue o que você quer usar. O resto fica no catálogo.</p>
+          <div class="list">
+            <div class="item"><div><div class="t">Finanças AdmDoctor</div><div class="d">Notas, faturas, recebimento</div></div><div class="toggle on"><i></i></div></div>
+            <div class="item tap" data-go="empresa"><div><div class="t">Minha empresa</div><div class="d">Sua PJ como prestador</div></div><div class="toggle"><i></i></div></div>
+            <div class="item tap" data-go="contabilidade"><div><div class="t">Contabilidade</div><div class="d">Escritório parceiro · R$ 490/mês</div></div><div class="toggle"><i></i></div></div>
+            <div class="item"><div><div class="t">Plantões</div><div class="d">Agenda e vagas</div></div><div class="toggle on"><i></i></div></div>
+            <div class="item"><div><div class="t">Antecipação</div><div class="d">Receber antes do hospital</div></div><div class="toggle"><i></i></div></div>
+            <div class="item"><div><div class="t">Credenciamento</div><div class="d">Documentos para os hospitais</div></div><div class="toggle"><i></i></div></div>
+            <div class="item"><div><div class="t">Certificado digital</div><div class="d">e-CNPJ com parceiro</div></div><div class="toggle"><i></i></div></div>
+          </div>
+        </section>
+
+        <section class="panel" data-panel="contabilidade" aria-label="Contabilidade">
+          <button type="button" class="back" data-go="servicos">← Serviços</button>
+          <div class="title-row"><span class="mark"></span><h2>Contabilidade</h2></div>
+          <p class="sub">Um escritório parceiro fecha o mês. Você paga a AdmDoctor. Nós repassamos o serviço e ficamos com uma taxa.</p>
+          <div class="card">
+            <p class="kicker">Escritório</p>
+            <strong style="color:var(--ink)">Parceiro contábil</strong>
+            <p class="price">R$ 490<span class="per">/mês</span></p>
+            <ul class="clean">
+              <li>Apuração em cima das notas que já emitimos</li>
+              <li>Pró-labore e Fator R como complemento</li>
+              <li>Documentos da empresa que você escolheu</li>
+            </ul>
+          </div>
+          <button type="button" class="btn">Ativar contabilidade</button>
+          <p class="sub" style="margin-top:12px">Empresa ativa hoje: AdmDoctor. Se você trouxer a sua PJ, o escritório passa a atender essa empresa.</p>
+        </section>
+
+        <section class="panel" data-panel="empresa" aria-label="Quem emite">
+          <button type="button" class="back" data-go="servicos">← Serviços</button>
+          <div class="title-row"><span class="mark"></span><h2>Quem emite</h2></div>
+          <p class="sub">Uma empresa ativa por vez. As próximas notas saem nela.</p>
+          <div class="choice sel">
+            <div class="t" style="font-weight:700;color:var(--ink)">Finanças AdmDoctor</div>
+            <div class="d">Nós somos o prestador. Você não precisa de CNPJ.</div>
+            <span class="pill" style="margin-top:8px">Ativa</span>
+          </div>
+          <div class="choice">
+            <div class="t" style="font-weight:700;color:var(--ink)">Minha empresa</div>
+            <div class="d">Sua PJ entra como prestador. A nota, o extrato e o PIX continuam aqui.</div>
+          </div>
+          <button type="button" class="btn ghost">Ainda não tenho PJ · Abrir empresa</button>
+        </section>
+
+        <section class="panel" data-panel="trabalhar" aria-label="Trabalhar">
+          <div class="title-row"><span class="mark"></span><h2>O que vai fazer</h2></div>
+          <p class="sub">A nota sai na empresa ativa: AdmDoctor.</p>
+          <div class="two">
+            <div class="action"><strong>Emitir nota</strong><span class="muted-line">Hospital ou paciente particular</span></div>
+            <div class="action tap" data-go="plantao"><strong>Pegar plantão</strong><span class="muted-line">Vagas abertas hoje</span></div>
+          </div>
+          <div class="section-label">Em andamento</div>
+          <div class="shift-row">
+            <div class="kicker">Fatura</div>
+            <strong style="color:var(--ink)">Hospital São Luiz</strong>
+            <div class="muted-line">R$ 4.200 · pendente</div>
+          </div>
+          <div class="shift-row">
+            <div class="kicker">Plantão</div>
+            <strong style="color:var(--ink)">Aguardando confirmação</strong>
+            <div class="muted-line">Amanhã · 07:00 · UTI</div>
+          </div>
+        </section>
+
+        <section class="panel" data-panel="extrato" aria-label="Extrato">
+          <button type="button" class="back" id="extrato-back" hidden data-go="home">← Home</button>
+          <div class="title-row"><span class="mark"></span><h2>Extrato</h2></div>
+          <p class="kicker">Outubro</p>
+          <p class="big">R$ 12.480</p>
+          <p class="sub">Empresa ativa: AdmDoctor</p>
+          <div class="tx"><div><b>Plantão UTI</b><div class="muted-line">12 set · virou nota</div></div><div>R$ 3.600</div></div>
+          <div class="tx"><div><b>Nota particular</b><div class="muted-line">Consulta</div></div><div>R$ 800</div></div>
+          <div class="tx"><div><b>Antecipação</b><div class="muted-line">Taxa do parceiro</div></div><div class="neg">− R$ 180</div></div>
+          <div class="tx"><div><b>PIX recebido</b><div class="muted-line">Hospital São Luiz</div></div><div>R$ 4.200</div></div>
+          <div class="tx"><div><b>Contabilidade</b><div class="muted-line">Quando estiver ativa</div></div><div class="neg">− R$ 490</div></div>
+        </section>
+
+        <section class="panel" data-panel="perfil" aria-label="Perfil">
+          <div class="title-row"><span class="mark"></span><h2>Perfil</h2></div>
+          <div class="avatar">DR</div>
+          <div style="text-align:center;font-weight:700;color:var(--ink)">CRM · SP</div>
+          <div style="text-align:center;margin-top:8px"><span class="pill">Empresa: AdmDoctor</span></div>
+          <div style="margin-top:18px">
+            <div class="menu"><span>Dados da conta</span><span>›</span></div>
+            <div class="menu"><span>Documentos</span><span>›</span></div>
+            <div class="menu"><span>Secretária</span><span>›</span></div>
+            <div class="menu"><span>Produtos ativos</span><span>›</span></div>
+            <div class="menu"><span>Contrato</span><span>›</span></div>
+          </div>
+          <div class="ia-box">
+            <p class="kicker">Protótipo — Extrato</p>
+            <div class="seg" style="width:100%">
+              <button type="button" class="ia-perfil" data-ia="tab" style="flex:1">No menu</button>
+              <button type="button" class="ia-perfil" data-ia="home" style="flex:1">Na Home</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" data-panel="plantao" aria-label="Vagas">
+          <button type="button" class="back" data-go="trabalhar">← Trabalhar</button>
+          <div class="title-row"><span class="mark"></span><h2>Vagas</h2></div>
+          <p class="sub">Plantões abertos. Pegar uma vaga não tem taxa para o médico.</p>
+          <div class="hscroll" style="margin-bottom:12px">
+            <span class="pill">Hoje</span>
+            <span class="pill off">Amanhã</span>
+            <span class="pill off">Sáb</span>
+          </div>
+          <div class="shift-row">
+            <div style="display:flex;justify-content:space-between"><span class="time">19:00</span><span class="pill">UTI</span></div>
+            <strong style="color:var(--ink)">Hospital São Luiz</strong>
+            <div class="muted-line">12h · R$ 3.600</div>
+            <button type="button" class="btn">Pegar plantão</button>
+          </div>
+          <div class="shift-row">
+            <div class="time">07:00</div>
+            <strong style="color:var(--ink)">Hospital da Criança</strong>
+            <div class="muted-line">Lista de espera</div>
+            <button type="button" class="btn ghost">Entrar na lista</button>
+          </div>
+        </section>
+
+      </div>
+      <nav class="tabs" aria-label="Menu principal">
+        <button type="button" class="tab home on" data-tab="home"><span class="bubble"></span>Home</button>
+        <button type="button" class="tab servicos" data-tab="servicos"><span class="bubble"></span>Serviços</button>
+        <button type="button" class="tab trabalhar" data-tab="trabalhar"><span class="bubble"></span>Trabalhar</button>
+        <button type="button" class="tab extrato" data-tab="extrato" id="tab-extrato"><span class="bubble"></span>Extrato</button>
+        <button type="button" class="tab perfil" data-tab="perfil"><span class="bubble"></span>Perfil</button>
+      </nav>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  const ROOT_TABS = ["home", "servicos", "trabalhar", "extrato", "perfil"];
+  const state = {
+    ia: "tab", // tab | home
+    screen: "home",
+    tab: "home",
+  };
+
+  const panels = [...document.querySelectorAll(".panel")];
+  const tabs = [...document.querySelectorAll(".tab[data-tab]")];
+  const tabExtrato = document.getElementById("tab-extrato");
+  const verExtrato = document.getElementById("ver-extrato");
+  const extratoBack = document.getElementById("extrato-back");
+  const iaTab = document.getElementById("ia-tab");
+  const iaHome = document.getElementById("ia-home");
+  const iaHint = document.getElementById("ia-hint");
+  const perfilIas = [...document.querySelectorAll(".ia-perfil")];
+
+  function parseQuery() {
+    const q = new URLSearchParams(location.search);
+    const ia = q.get("ia");
+    if (ia === "home" || ia === "tab") state.ia = ia;
+    if (q.has("isolate") || location.hash === "#phone") {
+      document.body.classList.add("isolate");
+    }
+  }
+
+  function writeQuery() {
+    const q = new URLSearchParams(location.search);
+    q.set("ia", state.ia);
+    const next = `${location.pathname}?${q.toString()}${location.hash}`;
+    history.replaceState(null, "", next);
+  }
+
+  function syncIaChrome() {
+    const underHome = state.ia === "home";
+    tabExtrato.hidden = underHome;
+    verExtrato.hidden = !underHome;
+    document.getElementById("saldo-card").classList.toggle("tap", underHome);
+    iaTab.setAttribute("aria-pressed", String(!underHome));
+    iaHome.setAttribute("aria-pressed", String(underHome));
+    perfilIas.forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.ia === state.ia));
+    });
+    iaHint.textContent = underHome
+      ? "Variante B: sem aba Extrato. Na Home, toque em Saldo / Ver extrato. Volte com ← Home."
+      : "Variante A: Extrato é uma aba. Home · Serviços · Trabalhar · Extrato · Perfil.";
+  }
+
+  function setIa(ia) {
+    state.ia = ia === "home" ? "home" : "tab";
+    if (state.ia === "home" && (state.tab === "extrato" || state.screen === "extrato")) {
+      state.tab = "home";
+      state.screen = "home";
+    }
+    syncIaChrome();
+    show(state.screen);
+    writeQuery();
+  }
+
+  function renderTabs() {
+    tabs.forEach((el) => {
+      el.classList.toggle("on", el.dataset.tab === state.tab);
+    });
+  }
+
+  function tabFor(panelId, drill) {
+    if (panelId === "extrato" && (state.ia === "home" || drill)) return "home";
+    if (panelId === "contabilidade" || panelId === "empresa") return "servicos";
+    if (panelId === "plantao") return "trabalhar";
+    if (ROOT_TABS.includes(panelId)) return panelId;
+    return state.tab;
+  }
+
+  function show(panelId, opts) {
+    opts = opts || {};
+    const drill = Boolean(opts.drill);
+    if (panelId === "extrato" && state.ia === "home" && !drill) {
+      panelId = "home";
+    }
+    state.screen = panelId;
+    state.tab = tabFor(panelId, drill);
+    extratoBack.hidden = !(panelId === "extrato" && state.ia === "home");
+    panels.forEach((p) => p.classList.toggle("on", p.dataset.panel === panelId));
+    renderTabs();
+  }
+
+  function goExtratoFromHome() {
+    if (state.ia !== "home") return;
+    show("extrato", { drill: true });
+  }
+
+  document.querySelectorAll("[data-go]").forEach((el) => {
+    el.addEventListener("click", (e) => {
+      e.stopPropagation();
+      show(el.getAttribute("data-go"));
+    });
+  });
+
+  document.querySelectorAll("[data-go-extrato]").forEach((el) => {
+    el.addEventListener("click", () => goExtratoFromHome());
+  });
+
+  tabs.forEach((el) => {
+    el.addEventListener("click", () => {
+      const id = el.dataset.tab;
+      if (id === "extrato" && state.ia === "home") return;
+      show(id);
+    });
+  });
+
+  iaTab.addEventListener("click", () => setIa("tab"));
+  iaHome.addEventListener("click", () => setIa("home"));
+  perfilIas.forEach((btn) => {
+    btn.addEventListener("click", () => setIa(btn.dataset.ia));
+  });
+
+  parseQuery();
+  syncIaChrome();
+  show("home");
+  writeQuery();
+})();
+</script>
+</body>
+</html>
