@@ -312,19 +312,20 @@
 <div class="page">
   <h1>Doctor hub — protótipo clicável</h1>
   <p class="lede">
-    Casca futura (sample data). Compare as duas IAs de Extrato.
-    Galeria estática: <a href="hub.html">hub.html</a>.
+    Casca futura (sample data). <strong>Decidido 28 Nov:</strong> Extrato sob a Home
+    (quatro abas). Galeria estática: <a href="hub.html">hub.html</a>.
+    Decisão: <a href="../decisions/extrato-under-home.md">extrato-under-home.md</a>.
   </p>
 
   <div class="toolbar" role="group" aria-label="Colocação do Extrato">
-    <div class="toolbar-label">Onde fica o Extrato?</div>
+    <div class="toolbar-label">IA (histórico — default = sob Home)</div>
     <div class="seg">
-      <button type="button" id="ia-tab" aria-pressed="true">Extrato no menu</button>
-      <button type="button" id="ia-home" aria-pressed="false">Extrato na Home</button>
+      <button type="button" id="ia-home" aria-pressed="true">Extrato na Home</button>
+      <button type="button" id="ia-tab" aria-pressed="false">Extrato no menu (rejeitado)</button>
     </div>
   </div>
   <p class="hint" id="ia-hint">
-    Variante A: Extrato é uma aba. Home · Serviços · Trabalhar · Extrato · Perfil.
+    Decidido: Home · Serviços · Trabalhar · Perfil. Card “A receber” → Ver extrato.
   </p>
 
   <div class="stage">
@@ -342,14 +343,18 @@
           </div>
           <div class="row" style="margin-top:12px">
             <div class="card tap" style="flex:1" id="saldo-card" data-go-extrato>
-              <p class="kicker">Saldo</p>
-              <p class="big">R$ 12.480</p>
-              <p class="linkish" id="ver-extrato" hidden>Ver extrato</p>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <p class="kicker" style="margin:0">A receber</p>
+                <button type="button" id="hide-values" class="back" style="margin:0;font-size:12px" aria-pressed="false" title="Ocultar valores">ocultar</button>
+              </div>
+              <p class="big" id="receber-value">R$ 12.480</p>
+              <p class="muted-line" style="margin:2px 0 0;font-size:12px">admdoctor.pay</p>
+              <p class="linkish" id="ver-extrato">Ver extrato</p>
             </div>
             <div class="card" style="flex:1">
               <p class="kicker">Faturas</p>
-              <p class="big">2</p>
-              <span class="pill">a receber</span>
+              <p class="big" id="faturas-value">2</p>
+              <span class="pill">abertas</span>
             </div>
           </div>
           <div class="section-label">Produtos ativos</div>
@@ -454,10 +459,10 @@
             <div class="menu"><span>Contrato</span><span>›</span></div>
           </div>
           <div class="ia-box">
-            <p class="kicker">Protótipo — Extrato</p>
+            <p class="kicker">Extrato (decidido: na Home)</p>
             <div class="seg" style="width:100%">
-              <button type="button" class="ia-perfil" data-ia="tab" style="flex:1">No menu</button>
               <button type="button" class="ia-perfil" data-ia="home" style="flex:1">Na Home</button>
+              <button type="button" class="ia-perfil" data-ia="tab" style="flex:1">No menu (hist.)</button>
             </div>
           </div>
         </section>
@@ -500,9 +505,10 @@
 (function () {
   const ROOT_TABS = ["home", "servicos", "trabalhar", "extrato", "perfil"];
   const state = {
-    ia: "tab", // tab | home
+    ia: "home", // decided: under Home; tab = rejected historical
     screen: "home",
     tab: "home",
+    hideValues: false,
   };
 
   const panels = [...document.querySelectorAll(".panel")];
@@ -542,8 +548,8 @@
       btn.setAttribute("aria-pressed", String(btn.dataset.ia === state.ia));
     });
     iaHint.textContent = underHome
-      ? "Variante B: sem aba Extrato. Na Home, toque em Saldo / Ver extrato. Volte com ← Home."
-      : "Variante A: Extrato é uma aba. Home · Serviços · Trabalhar · Extrato · Perfil.";
+      ? "Decidido: Home · Serviços · Trabalhar · Perfil. Card “A receber” → Ver extrato."
+      : "Histórico (rejeitado): Extrato como quinta aba.";
   }
 
   function setIa(ia) {
@@ -612,6 +618,18 @@
   iaHome.addEventListener("click", () => setIa("home"));
   perfilIas.forEach((btn) => {
     btn.addEventListener("click", () => setIa(btn.dataset.ia));
+  });
+
+  const hideBtn = document.getElementById("hide-values");
+  const receberValue = document.getElementById("receber-value");
+  const faturasValue = document.getElementById("faturas-value");
+  hideBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    state.hideValues = !state.hideValues;
+    hideBtn.setAttribute("aria-pressed", String(state.hideValues));
+    hideBtn.textContent = state.hideValues ? "mostrar" : "ocultar";
+    receberValue.textContent = state.hideValues ? "••••••" : "R$ 12.480";
+    faturasValue.textContent = state.hideValues ? "•" : "2";
   });
 
   parseQuery();
